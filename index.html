@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9e5d5">
-<title>Freshers 2026 | Entomological Society of Pantnagar</title>
+<title>ECLOSION – A Beginning of Life | Entomological Society of Pantnagar</title>
 <style>
 :root{
  --paper:#f3f0e5;--paper2:#e9e6d8;--ink:#29392c;--green:#667a4e;--green2:#87966d;
@@ -35,6 +35,9 @@ button{cursor:pointer}
 .kicker{font:10px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--green);text-align:center}
 h1{font-size:clamp(43px,7vw,76px);font-weight:normal;line-height:.95;text-align:center;margin:18px 0 12px;color:#354b36}
 h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(--rust);margin-bottom:17px}
+.title-sub{display:block;font-size:clamp(11px,1.7vw,16px);font-weight:normal;letter-spacing:.24em;line-height:1.8;color:#9a7846;margin-top:13px}
+.event-tagline{font-style:italic!important;color:#9a7846!important;font-size:19px;margin:0 0 4px!important}
+.event-small{font:10px Arial,sans-serif!important;letter-spacing:.22em;color:#78845f!important;margin-top:0!important}
 .flourish{text-align:center;color:var(--gold);font-size:27px;letter-spacing:.2em;margin:8px 0 17px}
 .lede{text-align:center;max-width:470px;margin:0 auto 25px;color:#68705c;line-height:1.8;font-size:15px}
 .name-form{display:flex;gap:9px;max-width:470px;width:100%;margin:0 auto;flex-wrap:wrap}
@@ -74,7 +77,7 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
 .music{position:fixed;z-index:20;right:17px;bottom:17px;border:1px solid #71815a;background:#f8f5e9;color:#43583d;padding:12px 15px;box-shadow:0 6px 18px #29392c20;font:10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .music em{font-style:normal;color:#a17640;margin-right:6px}
 .bug{position:fixed;z-index:10;pointer-events:none;width:var(--size,30px);height:var(--size,30px);left:-10vw;top:var(--top,30%);opacity:0;color:var(--bug-color,#8c966d);animation:bugFly var(--duration,20s) linear infinite;animation-delay:var(--delay,0s);filter:drop-shadow(0 2px 2px #344b3718)}
-.bug svg{width:100%;height:100%;overflow:visible}
+.bug svg{width:100%;height:100%;overflow:visible;transition:transform .22s ease-out}
 @keyframes bugFly{0%{transform:translateX(-5vw) translateY(0) rotate(-15deg);opacity:0}7%{opacity:.82}25%{transform:translateX(28vw) translateY(-35px) rotate(12deg)}50%{transform:translateX(57vw) translateY(28px) rotate(-10deg)}75%{transform:translateX(85vw) translateY(-25px) rotate(14deg);opacity:.75}96%{opacity:.5}100%{transform:translateX(115vw) translateY(12px) rotate(-8deg);opacity:0}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.2,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
@@ -83,11 +86,158 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
 @keyframes sparkle{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5)}}
 @keyframes unfold{from{opacity:0;transform:translateY(20px) scale(.96);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)}}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.photo-side{min-height:360px}.poster-photo{width:62%;max-width:250px}.intro-side{padding:34px 22px}.details{grid-template-columns:1fr}.detail{padding:22px}.section{padding:55px 0}.name-form{display:grid}.name-form input,.name-form button{width:100%}}
+
+
+.metamorphosis{position:fixed;z-index:2;right:12px;top:50%;transform:translateY(-50%);width:76px;height:min(68vh,520px);pointer-events:none;opacity:.82}
+.metamorphosis svg{width:100%;height:100%;overflow:visible}
+.metamorphosis .growth-line{fill:none;stroke:#a28b5d;stroke-width:1.3;stroke-dasharray:4 7;opacity:.55}
+.metamorphosis .stage{fill:none;stroke:#71815a;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:opacity .45s,transform .45s}
+.metamorphosis .stage-butterfly{opacity:.18;transform:translate(50px,430px) scale(.72);transform-origin:50px 430px}
+.metamorphosis .stage-crack{opacity:.45}
+.metamorphosis .stage-cocoon{opacity:1}
+.metamorphosis .sparkle-mark{fill:none;stroke:#b28b52;stroke-width:1.3;stroke-linecap:round}
+.metamorphosis.complete .stage-cocoon{opacity:.18}
+.metamorphosis.complete .stage-crack{opacity:.2}
+.metamorphosis.complete .stage-butterfly{opacity:1;transform:translate(50px,430px) scale(1.12)}
+
+/* Mobile-first refinements for phones and small tablets */
+@media (max-width: 760px) {
+  html, body { width: 100%; overflow-x: clip; }
+  .wrap { width: min(100% - 24px, 560px); }
+  .topline { padding: 13px 0 8px; }
+  .topline span { max-width: calc(100% - 24px); padding: 8px 10px; font-size: 9px; letter-spacing: .14em; }
+  .hero { padding: 12px 0 42px; }
+  .hero-grid { display: flex; flex-direction: column; min-height: 0; }
+  .photo-side { min-height: 255px; padding: 20px 12px; }
+  .poster-photo { width: min(58%, 205px); aspect-ratio: 3 / 3.5; border-width: 7px; }
+  .photo-label { bottom: 8px; left: 7%; font-size: 12px; padding: 7px 10px; }
+  .intro-side { padding: 28px 20px 30px; }
+  h1 { font-size: clamp(43px, 13vw, 62px); margin: 13px 0 8px; line-height: .98; }
+  h1 small { font-size: 9px; letter-spacing: .16em; line-height: 1.6; margin-bottom: 13px; }
+  .title-sub { font-size: 11px; letter-spacing: .15em; }
+  .lede { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+  .name-form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .name-form input { width: 100%; min-width: 0; min-height: 49px; padding: 14px; font-size: 16px; border-radius: 3px; }
+  .name-form .btn, .btn { width: 100%; min-height: 48px; padding: 14px 16px; border-radius: 3px; }
+  .hint { line-height: 1.6; padding: 0 8px; }
+  .invitation { margin-top: 21px; padding: 22px 15px; }
+  .invitation .dear { font-size: clamp(22px, 7vw, 27px); overflow-wrap: anywhere; }
+  .invitation h2 { font-size: clamp(25px, 8vw, 34px); }
+  .invitation p { font-size: 14px; }
+  .welcome { font-size: 19px; }
+  .section { padding: 48px 0; }
+  .section-head { margin-bottom: 24px; }
+  .section-head h2 { font-size: clamp(30px, 9vw, 40px); }
+  .section-head p { font-size: 14px; padding: 0 8px; }
+  .details { grid-template-columns: 1fr; gap: 11px; }
+  .detail { min-height: 0; padding: 20px 16px; }
+  .detail strong { font-size: 16px; }
+  .dress-card { padding: 32px 18px; }
+  .dress-card strong { font-size: 27px; }
+  .welcome-strip { padding: 26px 12px; }
+  .welcome-strip .inner { padding: 25px 15px; }
+  .welcome-strip h2 { font-size: clamp(25px, 7vw, 34px); }
+  .footer { padding: 32px 15px 85px; font-size: 9px; }
+  .music { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); min-height: 44px; padding: 12px 14px; font-size: 9px; border-radius: 3px; }
+  .metamorphosis{right:0;top:auto;bottom:86px;transform:none;width:42px;height:245px;opacity:.65}
+  .bug { opacity: .65; }
+  .bug:nth-child(n+13) { display: none; }
+  .spark { font-size: 15px; }
+}
+@media (max-width: 390px) {
+  .wrap { width: calc(100% - 18px); }
+  .metamorphosis{width:31px;height:190px;right:0;bottom:78px;opacity:.48}
+  .photo-side { min-height: 220px; }
+  .poster-photo { width: 57%; }
+  .intro-side { padding: 24px 15px 25px; }
+  h1 { font-size: 42px; }
+  h1 small { font-size: 8px; letter-spacing: .12em; }
+  .title-sub { font-size: 10px; }
+  .flourish { font-size: 22px; }
+  .topline span { font-size: 8px; letter-spacing: .1em; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .detail:hover, .btn:hover { transform: none; box-shadow: none; }
+  .detail:active { transform: scale(.985); }
+  .btn:active { transform: scale(.98); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { padding-top: 8px; }
+  .hero-grid { grid-template-columns: .8fr 1.2fr; }
+  .photo-side { min-height: 280px; }
+  .poster-photo { width: min(52%, 190px); }
+  .intro-side { padding: 20px; }
+}
+
+/* Keep the name-entry action comfortably visible on short mobile screens. */
+@media (max-width: 760px) {
+  body:not(.unlocked) .topline { padding: 7px 0; }
+  body:not(.unlocked) .hero { padding: 5px 0 10px; }
+  body:not(.unlocked) .hero-grid { min-height: 0; }
+  body:not(.unlocked) .photo-side { min-height: 142px; padding: 6px 10px; }
+  body:not(.unlocked) .poster-photo { width: min(38%, 142px); aspect-ratio: 1 / 1; border-width: 6px; }
+  body:not(.unlocked) .photo-caption { bottom: 8px; font-size: 8px; }
+  body:not(.unlocked) .photo-label { bottom: 3px; font-size: 10px; padding: 5px 8px; }
+  body:not(.unlocked) .intro-side { padding: 9px 17px 12px; }
+  body:not(.unlocked) h1 { font-size: clamp(36px, 10vw, 49px); margin: 7px 0 5px; line-height: .94; }
+  body:not(.unlocked) h1 small { font-size: 8px; margin-bottom: 7px; letter-spacing: .12em; }
+  body:not(.unlocked) .title-sub { font-size: 10px; margin-top: 7px; line-height: 1.4; }
+  body:not(.unlocked) .flourish { font-size: 19px; margin: 3px 0 7px; }
+  body:not(.unlocked) .lede { font-size: 12px; line-height: 1.45; margin: 0 auto 10px; }
+  body:not(.unlocked) .name-form { gap: 8px; }
+  body:not(.unlocked) .name-form input { min-height: 44px; padding: 10px 12px; }
+  body:not(.unlocked) .name-form .btn { min-height: 44px; padding: 11px 13px; }
+  body:not(.unlocked) .hint { margin-top: 7px; font-size: 9px; }
+}
+@media (max-width: 390px) {
+  body:not(.unlocked) .photo-side { min-height: 118px; }
+  body:not(.unlocked) .intro-side { padding: 6px 13px 9px; }
+  body:not(.unlocked) .lede { font-size: 11px; margin-bottom: 7px; }
+  body:not(.unlocked) .flourish { margin: 2px 0 5px; }
+}
+
+/* Name-entry gate: the invitation is the only visible experience until submission. */
+body:not(.unlocked){height:100svh;overflow:hidden}
+body:not(.unlocked) main>.section,
+body:not(.unlocked) main>.welcome-strip,
+body:not(.unlocked) footer,
+body:not(.unlocked) .metamorphosis,
+body:not(.unlocked) .bugs,
+body:not(.unlocked) .music{display:none!important}
+body.unlocked{overflow-x:hidden;overflow-y:auto}
+body.unlocked main>.section,
+body.unlocked main>.welcome-strip,
+body.unlocked footer{animation:unfold .75s ease both}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="bugs" aria-hidden="true" id="bugs"></div>
+
+<aside class="metamorphosis" aria-label="Illustration of a cocoon transforming into a butterfly">
+ <svg viewBox="0 0 100 520" role="img" aria-hidden="true">
+  <path class="growth-line" d="M50 28 C18 105 82 150 50 220 S18 335 50 490"/>
+  <g class="stage stage-cocoon" transform="translate(50 75)">
+   <path d="M0 -31 C-25 -18 -24 17 0 30 C24 17 25 -18 0 -31Z"/>
+   <path d="M-13 -19 Q0 -5 -12 8 M13 -19 Q0 -5 12 8 M-15 19 Q0 10 15 19"/>
+   <path d="M0 -31 Q-8 -45 0 -52 Q8 -45 0 -31"/>
+  </g>
+  <g class="stage stage-crack" transform="translate(50 255)">
+   <path d="M-3 -33 C-25 -17 -22 16 -3 28 L4 10 -4 0 7 -12 -3 -33Z"/>
+   <path d="M5 -30 L-1 -12 10 -2 2 13 8 29"/>
+   <path d="M-18 -18 Q-35 -32 -39 -18 M18 -18 Q35 -32 39 -18"/>
+   <path d="M-4 -34 Q0 -45 5 -34"/>
+  </g>
+  <g class="stage stage-butterfly" transform="translate(50 430)">
+   <path d="M0 0 C-28 -48 -55 -39 -42 -7 C-34 12 -16 10 -2 4 C-19 32 -6 47 0 20 C6 47 19 32 2 4 C16 10 34 12 42 -7 C55 -39 28 -48 0 0Z"/>
+   <path d="M0 -4 L0 25 M-2 -2 Q-14 -27 -27 -28 M2 -2 Q14 -27 27 -28"/>
+   <path d="M-2 -4 Q-16 -30 -22 -36 M2 -4 Q16 -30 22 -36"/>
+  </g>
+  <g class="sparkle-mark"><path d="M18 170v18m-9-9h18M79 350v16m-8-8h16"/></g>
+ </svg>
+</aside>
+
 <header class="topline"><span>✿ &nbsp; Entomological Society of Pantnagar &nbsp; ✿</span></header>
 
 <main>
@@ -113,18 +263,18 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
   </div>
   <div class="intro-side">
    <div class="kicker">An invitation to a new beginning</div>
-   <h1><small>✦ THE ANNUAL WELCOME ✦</small>FRESHERS<br>2026</h1>
+   <h1><small>✦ FRESHERS 2026 · THE GRAND EMERGENCE ✦</small>ECLOSION<br><span class="title-sub">A BEGINNING OF LIFE</span></h1>
    <div class="flourish">❧ ❦ ❧</div>
-   <p class="lede">New faces, new stories, and a family waiting to welcome you. Enter your name to reveal a little invitation made just for you.</p>
+   <p class="lede">Every new beginning starts with a moment of emergence. Like a butterfly unfolding its wings, step into a new chapter, new friendships and a family waiting to welcome you.</p>
    <form class="name-form" id="nameForm"><input id="guestName" type="text" maxlength="60" placeholder="Enter your full name" autocomplete="name" required aria-label="Your name"><button class="btn" type="submit">Unveil my invitation ↗</button></form>
    <div class="hint">A little welcome, addressed just to you.</div>
    <div class="invitation" id="invitation" aria-live="polite">
     <div class="flourish">✧ ✿ ✧</div><div class="kicker">A personal invitation for</div>
     <div class="dear" id="displayName">Dear Guest,</div>
-    <p>You are cordially invited to</p><h2>FRESHERS PARTY 2026</h2>
+    <p>You are cordially invited to</p><h2>ECLOSION</h2><p class="event-tagline">A Beginning of Life</p><p class="event-small">FRESHERS 2026</p>
     <p>hosted by the <b>Entomological Society of Pantnagar</b></p>
-    <div class="welcome">We welcome you to our family.</div>
-    <p>Come, be a part of something wonderful. We can't wait to meet you!</p>
+    <div class="welcome">Your new chapter begins here.</div>
+    <p>May this be the beginning of your own beautiful transformation. We can't wait to welcome you!</p>
     <button class="btn" type="button" data-scroll="#event-details">Explore event details ↓</button>
    </div>
   </div>
@@ -134,7 +284,7 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
 <section class="section wrap" id="event-details">
  <div class="section-head reveal"><div class="kicker">Save the date</div><h2>The Gathering</h2><p>All the little details you need to join us.</p></div>
  <div class="details stagger">
-  <article class="detail reveal" style="--delay:0ms"><div class="icon">✿</div><label>Date</label><strong>Thursday<br>16 December 2027</strong></article>
+  <article class="detail reveal" style="--delay:0ms"><div class="icon">✿</div><label>Date</label><strong>Wednesday<br>16 December 2026</strong></article>
   <article class="detail reveal" style="--delay:120ms"><div class="icon">◷</div><label>Time</label><strong>6:00 PM</strong></article>
   <article class="detail reveal" style="--delay:240ms"><div class="icon">⌖</div><label>Venue</label><strong>B. B. Singh Auditorium<br>College of Agriculture, GBPUAT</strong></article>
  </div>
@@ -145,15 +295,16 @@ h1 small{display:block;font:11px Arial,sans-serif;letter-spacing:.3em;color:var(
  <div class="dress-card reveal"><div class="flourish">❧</div><strong>Ethnic</strong><p>Celebrate the occasion in your favourite ethnic attire.</p></div>
 </section>
 
-<section class="welcome-strip reveal"><div class="inner"><div class="kicker">A family of curious minds</div><h2>We welcome you to our family.</h2><p>Where curiosity takes wing and friendships take root.</p><div class="flourish">✿ ❦ ✿</div></div></section>
+<section class="welcome-strip reveal"><div class="inner"><div class="kicker">From a quiet beginning to a beautiful emergence</div><h2>Your new chapter begins here.</h2><p>Every ending makes room for a new beginning. Let your wings unfold.</p><div class="flourish">✿ ❦ ✿</div></div></section>
 </main>
-<footer class="footer"><div class="flourish">❦</div><b>ENTOMOLOGICAL SOCIETY OF PANTNAGAR</b><br>FRESHERS 2026 · A NEW CHAPTER BEGINS</footer>
+<footer class="footer"><div class="flourish">❦</div><b>ENTOMOLOGICAL SOCIETY OF PANTNAGAR</b><br>ECLOSION · A BEGINNING OF LIFE</footer>
 
-<button class="music" id="musicToggle" type="button" aria-pressed="false"><em>♫</em> Play music</button>
+<audio id="backgroundTrack" src="Music.mp3" preload="auto" loop></audio>
+<button class="music" id="musicToggle" type="button" aria-pressed="false"><em>♫</em> Play celebration music</button>
 
 <script>
 function titleCaseName(value){
- return value.trim().toLocaleLowerCase('en').replace(/(^|[\\s'-])(\\p{L})/gu,(m,sep,ch)=>sep+ch.toLocaleUpperCase('en'));
+ return value.trim().toLocaleLowerCase('en').replace(/(^|[\s'-])(\p{L})/gu,(m,sep,ch)=>sep+ch.toLocaleUpperCase('en'));
 }
 document.getElementById('nameForm').addEventListener('submit',e=>{
  e.preventDefault();
@@ -162,7 +313,16 @@ document.getElementById('nameForm').addEventListener('submit',e=>{
  document.getElementById('displayName').textContent='Dear '+name+',';
  const card=document.getElementById('invitation');
  card.classList.remove('show');void card.offsetWidth;card.classList.add('show');
- card.scrollIntoView({behavior:'smooth',block:'center'});sparkles(window.innerWidth/2,window.innerHeight/2);
+ // Unlock the full website only after a valid name is submitted.
+ document.body.classList.add('unlocked');
+ // This submit is a direct visitor gesture, so it is the best opportunity
+ // for mobile browsers to permit audio playback.
+ startMusic();
+ requestAnimationFrame(()=>{
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+  updateMetamorphosis();
+ });
+ sparkles(window.innerWidth/2,window.innerHeight/2);
 });
 
 // Intersection-based reveal effects for sections and cards as they enter the viewport.
@@ -170,6 +330,19 @@ const observer=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
 },{threshold:.13});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const metamorphosis=document.querySelector('.metamorphosis');
+function updateMetamorphosis(){
+ const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+ const progress=maxScroll>0?window.scrollY/maxScroll:0;
+ metamorphosis.classList.toggle('complete',progress>.72);
+ const line=metamorphosis.querySelector('.growth-line');
+ const length=line.getTotalLength();
+ line.style.strokeDasharray=length;
+ line.style.strokeDashoffset=length*(1-progress);
+}
+window.addEventListener('scroll',updateMetamorphosis,{passive:true});
+window.addEventListener('resize',updateMetamorphosis);
+updateMetamorphosis();
 
 // Click sparkle and smooth in-page navigation.
 function sparkles(x,y){
@@ -197,7 +370,8 @@ const svgArts=[
 ];
 const colors=['#8a956a','#b18b56','#71865d','#a77a58','#687b68'];
 const bugHost=document.getElementById('bugs');
-for(let i=0;i<19;i++){
+const insectCount = window.matchMedia('(max-width: 760px)').matches ? 12 : 19;
+for(let i=0;i<insectCount;i++){
  const bug=document.createElement('div');bug.className='bug';
  const size=18+Math.round(Math.random()*27);
  bug.style.setProperty('--size',size+'px');
@@ -209,38 +383,98 @@ for(let i=0;i<19;i++){
  bugHost.appendChild(bug);
 }
 
-// Upbeat original browser-generated instrumental. It starts only after a visitor taps Play.
-let ctx=null,loop=null,playing=false,step=0;
-const melody=[392,493.88,587.33,493.88,440,523.25,659.25,523.25,392,493.88,587.33,783.99,659.25,587.33,493.88,440];
-function note(freq,time,duration,volume,type='triangle'){
- const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
- osc.type=type;osc.frequency.setValueAtTime(freq,time);filter.type='lowpass';filter.frequency.value=1800;
- gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(volume,time+.025);
- gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
- osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(time);osc.stop(time+duration+.02);
+// Insects flutter away from the pointer/finger, then drift back into their paths.
+let lastPointerMove=0;
+function reactToPointer(x,y){
+ const now=performance.now();
+ if(now-lastPointerMove<28)return;
+ lastPointerMove=now;
+ document.querySelectorAll('.bug').forEach((bug,index)=>{
+  const r=bug.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const dx=cx-x, dy=cy-y, distance=Math.hypot(dx,dy);
+  const svg=bug.querySelector('svg');
+  if(distance<190){
+   const force=(190-distance)/190;
+   const push=22+force*34;
+   const angle=Math.atan2(dy,dx);
+   svg.style.transform=`translate(${Math.cos(angle)*push}px,${Math.sin(angle)*push}px) rotate(${(index%2?1:-1)*force*24}deg)`;
+  }else{
+   svg.style.transform='translate(0,0) rotate(0deg)';
+  }
+ });
 }
-function playStep(){
- if(!playing)return;
- const t=ctx.currentTime, f=melody[step%melody.length];
- note(f,t,.34,.035,'triangle');
- if(step%2===0)note(f/2,t,.48,.025,'sine');
- // soft off-beat pluck gives the loop a light, cheerful bounce
- if(step%4===2)note(f*1.5,t+.12,.22,.012,'sine');
- step++;
+window.addEventListener('pointermove',e=>reactToPointer(e.clientX,e.clientY),{passive:true});
+window.addEventListener('pointerleave',()=>{
+ document.querySelectorAll('.bug svg').forEach(svg=>svg.style.transform='translate(0,0) rotate(0deg)');
+});
+
+// Play the user's supplied music track.
+const backgroundTrack = document.getElementById('backgroundTrack');
+let playing=false;
+let musicStartPositionSet=false;
+let fadeTimer=null;
+const musicTargetVolume=0.42;
+function fadeMusicIn(){
+ if(fadeTimer) clearInterval(fadeTimer);
+ backgroundTrack.volume=0;
+ const fadeDuration=5000; // gentle five-second fade-in
+ const steps=50;
+ const volumeStep=musicTargetVolume/steps;
+ let step=0;
+ fadeTimer=setInterval(()=>{
+  step++;
+  backgroundTrack.volume=Math.min(musicTargetVolume, volumeStep*step);
+  if(step>=steps){clearInterval(fadeTimer);fadeTimer=null;}
+ },fadeDuration/steps);
 }
 async function startMusic(){
- const AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext)return;
- ctx=ctx||new AudioContext();if(ctx.state==='suspended')await ctx.resume();
- if(playing)return;playing=true;playStep();loop=setInterval(playStep,310);
- document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause music';
- document.getElementById('musicToggle').setAttribute('aria-pressed','true');
+ try{
+  backgroundTrack.volume=0;
+  // Call play() immediately inside the visitor's tap/click so mobile browsers
+  // can recognise the user gesture. Seeking before metadata loads can throw.
+  const playRequest=backgroundTrack.play();
+  if(!musicStartPositionSet){
+   if(backgroundTrack.readyState < HTMLMediaElement.HAVE_METADATA){
+    await new Promise((resolve,reject)=>{
+     const onReady=()=>{cleanup();resolve();};
+     const onError=()=>{cleanup();reject(new Error('Music file could not be loaded.'));};
+     const cleanup=()=>{
+      backgroundTrack.removeEventListener('loadedmetadata',onReady);
+      backgroundTrack.removeEventListener('error',onError);
+     };
+     backgroundTrack.addEventListener('loadedmetadata',onReady,{once:true});
+     backgroundTrack.addEventListener('error',onError,{once:true});
+    });
+   }
+   backgroundTrack.currentTime=33;
+   musicStartPositionSet=true;
+  }
+  await playRequest;
+  fadeMusicIn();
+  playing=true;
+  document.getElementById('musicToggle').innerHTML='<em>♫</em> Pause music';
+  document.getElementById('musicToggle').setAttribute('aria-pressed','true');
+  return true;
+ }catch(error){
+  console.warn('Music playback could not start:',error);
+  playing=false;
+  document.getElementById('musicToggle').innerHTML='<em>♫</em> Play music';
+  document.getElementById('musicToggle').setAttribute('aria-pressed','false');
+  return false;
+ }
 }
 function stopMusic(){
- playing=false;if(loop)clearInterval(loop);loop=null;
+ if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}
+ backgroundTrack.pause();
+ playing=false;
  document.getElementById('musicToggle').innerHTML='<em>♫</em> Play music';
  document.getElementById('musicToggle').setAttribute('aria-pressed','false');
 }
 document.getElementById('musicToggle').addEventListener('click',()=>playing?stopMusic():startMusic());
+
+// Mobile browsers commonly block audible autoplay. Music is therefore
+// requested from the name-submit gesture; the visible music button is the fallback.
 </script>
 </body>
 </html>
